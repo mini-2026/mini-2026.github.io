@@ -49,14 +49,14 @@ h1{font-size:22px;font-weight:700}
 <h2>내 앱 모음 <span id="v2">v1.5</span></h2>
 <p id="st">지금 보는 버전이 최신이에요</p>
 <h3>업데이트 내용</h3>
-<ul><li>12/21 — 새 게임 '모자모자'를 넣었어요</li><li>12/18 — 새 게임 '타코톡톡'을 넣었어요</li><li>12/10 — 엘리몽 아이콘을 새 그림으로 바꿨어요</li><li>12/10 — 새 게임 '엘리몽'을 넣었어요</li><li>12/02 — 새 앱 '쏙'(캡처 정리)을 넣었어요</li><li>11/27 — 앱마다 진짜 아이콘이 보여요</li><li>11/27 — 버튼 이름을 '웹페이지'로 바꿨어요</li><li>11/27 — 앱을 한곳에서 보고 받을 수 있어요</li></ul>
+<ul><li>12/21 — 앱 버전이 예전 번호로 남아 보이던 문제를 고쳤어요. 이제 각 앱 페이지에서 바로 읽어요</li><li>12/21 — 새 게임 '모자모자'를 넣었어요</li><li>12/18 — 새 게임 '타코톡톡'을 넣었어요</li><li>12/10 — 엘리몽 아이콘을 새 그림으로 바꿨어요</li><li>12/10 — 새 게임 '엘리몽'을 넣었어요</li><li>12/02 — 새 앱 '쏙'(캡처 정리)을 넣었어요</li><li>11/27 — 앱마다 진짜 아이콘이 보여요</li><li>11/27 — 버튼 이름을 '웹페이지'로 바꿨어요</li><li>11/27 — 앱을 한곳에서 보고 받을 수 있어요</li></ul>
 <h3>개인정보</h3>
 <p>이 페이지는 아무 정보도 모으지 않아요. 앱 버전을 확인할 때만 GitHub에 접속해요.</p>
 <div class="act"><button id="chk">새 버전 확인</button><button id="cl">닫기</button></div>
 </div></div>
 <script>
 "use strict";
-const VER="1.8",OWNER="mini-2026",BASE="https://"+OWNER+".github.io/";
+const VER="2.0.0",OWNER="mini-2026",BASE="https://"+OWNER+".github.io/";
 const APPS=[
 ["gyoche-check","챙김이","교체할 때를 챙겨 주는 앱","app/","#2f6f4f"],
 ["dumpu","덤푸","먼슬리·위클리 플래너","app/","#5b5bd6"],
@@ -80,19 +80,26 @@ function card(a){
  if(ios){const i=el("a","ios","웹페이지");i.href=BASE+r+"/"+ios;b.append(i)}
  c.append(row,b);return c}
 function show(r,v){const m=$("m-"+r);if(!m)return;m.textContent="";
- if(!v){m.textContent="버전을 확인하지 못했어요";return}
+ if(!v){m.textContent="버전을 확인하지 못했어요. '새로 확인'을 눌러 주세요";return}
  const b=el("b",null,v.name.replace(/^.*?(v[\d.]+)\s*$/,"$1")||v.name);m.append(b," · "+v.date.slice(5).replace("-","/")+" 업데이트");
- if(Date.now()-Date.parse(v.date)<3*864e5)m.append(el("span","tag","새 버전"))}
+ if(v.stale){m.append(" · 확인 못 함");return}
+ if(v.date&&Date.now()-Date.parse(v.date)<3*864e5)m.append(el("span","tag","새 버전"))}
 function load(force){
  let c={};try{c=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
- const fresh=!force&&c.t&&Date.now()-c.t<TTL;
+ const fresh=!force&&c.t&&Date.now()-c.t<TTL;let ok=0,n=0;
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
+ /* 1순위: 같은 사이트의 앱 다운로드 페이지(GitHub API 횟수 제한 없음), 2순위: GitHub API. 둘 다 실패하면 저장해 둔 값에 '확인 못 함'을 붙임 (12/21 옛 버전이 그대로 보이던 문제) */
+ const page=r=>fetch(BASE+r+"/?t="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.text():"").then(t=>{
+  const m=t.match(/최신 버전 v(\d+(?:\.\d+)*)/);if(!m)return null;
+  const d=t.match(/<b>v[^<]*<\/b> <span>(\d{4})\.(\d{2})\.(\d{2})<\/span>/);
+  return{name:"v"+m[1],date:d?d[1]+"-"+d[2]+"-"+d[3]:""}});
+ const api=r=>fetch("https://api.github.com/repos/"+OWNER+"/"+r+"/releases/latest",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"})
+  .then(x=>x.ok?x.json():null).then(j=>j&&typeof j.name==="string"?{name:j.name.slice(0,40),date:String(j.published_at||"").slice(0,10)}:null);
  APPS.forEach(([r])=>{
   if(fresh&&c[r]){show(r,c[r]);return}
-  fetch("https://api.github.com/repos/"+OWNER+"/"+r+"/releases/latest",{headers:{Accept:"application/vnd.github+json"}})
-  .then(x=>x.ok?x.json():null).then(j=>{
-   const v=j&&typeof j.name==="string"?{name:j.name.slice(0,40),date:String(j.published_at||"").slice(0,10)}:c[r]||null;
-   show(r,v);if(v){c[r]=v;c.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
-  }).catch(()=>show(r,c[r]||null))})}
+  n++;page(r).catch(()=>null).then(v=>v||api(r).catch(()=>null)).then(v=>{
+   if(v){c[r]=v;ok++;show(r,v)}else show(r,c[r]?Object.assign({},c[r],{stale:1}):null);
+   if(ok===n){c.t=Date.now()}save()})})}
 APPS.forEach(a=>$("list").append(card(a)));load(false);
 $("re").onclick=()=>load(true);
 $("ver").textContent=$("v2").textContent="v"+VER;
