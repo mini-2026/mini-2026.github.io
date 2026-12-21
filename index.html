@@ -49,14 +49,14 @@ h1{font-size:22px;font-weight:700}
 <h2>내 앱 모음 <span id="v2">v1.5</span></h2>
 <p id="st">지금 보는 버전이 최신이에요</p>
 <h3>업데이트 내용</h3>
-<ul><li>12/18 — 새 게임 '타코톡톡'을 넣었어요</li><li>12/10 — 엘리몽 아이콘을 새 그림으로 바꿨어요</li><li>12/10 — 새 게임 '엘리몽'을 넣었어요</li><li>12/02 — 새 앱 '쏙'(캡처 정리)을 넣었어요</li><li>11/27 — 앱마다 진짜 아이콘이 보여요</li><li>11/27 — 버튼 이름을 '웹페이지'로 바꿨어요</li><li>11/27 — 앱을 한곳에서 보고 받을 수 있어요</li></ul>
+<ul><li>12/21 — 새 게임 '모자모자'를 넣었어요</li><li>12/18 — 새 게임 '타코톡톡'을 넣었어요</li><li>12/10 — 엘리몽 아이콘을 새 그림으로 바꿨어요</li><li>12/10 — 새 게임 '엘리몽'을 넣었어요</li><li>12/02 — 새 앱 '쏙'(캡처 정리)을 넣었어요</li><li>11/27 — 앱마다 진짜 아이콘이 보여요</li><li>11/27 — 버튼 이름을 '웹페이지'로 바꿨어요</li><li>11/27 — 앱을 한곳에서 보고 받을 수 있어요</li></ul>
 <h3>개인정보</h3>
 <p>이 페이지는 아무 정보도 모으지 않아요. 앱 버전을 확인할 때만 GitHub에 접속해요.</p>
 <div class="act"><button id="chk">새 버전 확인</button><button id="cl">닫기</button></div>
 </div></div>
 <script>
 "use strict";
-const VER="1.7",OWNER="mini-2026",BASE="https://"+OWNER+".github.io/";
+const VER="1.8",OWNER="mini-2026",BASE="https://"+OWNER+".github.io/";
 const APPS=[
 ["gyoche-check","챙김이","교체할 때를 챙겨 주는 앱","app/","#2f6f4f"],
 ["dumpu","덤푸","먼슬리·위클리 플래너","app/","#5b5bd6"],
@@ -68,7 +68,8 @@ const APPS=[
 ["ssok","쏙","캡처를 폴더별로 모아 두는 앱","app/","#B54E26"],
 ["elimong","엘리몽","주사위로 정령을 소환하는 가로 화면 게임","app/","#F6A623"],
 ["mini27","미니27","12간지 친구들과 터치 하나로 노는 미니게임","app/","#F5C842"],
-["takotok","타코톡톡","타코야끼 노점을 키우는 가로 화면 타이쿤 게임","app/","#FCECD2"]];
+["takotok","타코톡톡","타코야끼 노점을 키우는 가로 화면 타이쿤 게임","app/","#FCECD2"],
+["mojamoja","모자모자","자음·모음을 맞춰 스티커를 모으는 아이 한글 게임","app/","#FFF7EA"]];
 const $=id=>document.getElementById(id),KEY="hub-rel",TTL=6e5;
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function card(a){
