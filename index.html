@@ -9,86 +9,114 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>내 앱 모음</title>
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--sub:#6b6b70;--line:#e7e5e0;--acc:#2f6f4f;--new:#d9480f}
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--sub:#62626a;--line:#e7e5e0;--acc:#2f6f4f;--new:#b83a08;--nav:64px;--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);padding:20px 16px 72px;max-width:560px;margin:auto;-webkit-tap-highlight-color:transparent}
+html{color-scheme:light}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(var(--nav) + 48px + var(--sb));max-width:560px;margin:auto;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+:focus-visible{outline:3px solid #F5B400;outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:48px}
 h1{font-size:22px;font-weight:700}
-.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4px}
-.sub{color:var(--sub);font-size:13px;margin-bottom:16px}
-.re{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-size:13px;color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
-.row{display:flex;align-items:center;gap:12px}
-.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;flex:none;overflow:hidden;position:relative}.ic img{position:absolute;inset:0;width:100%;height:100%}
-.nm{font-size:16px;font-weight:600}
-.ds{font-size:13px;color:var(--sub);margin-top:2px}
-.meta{font-size:12px;color:var(--sub);margin-top:4px}
+.rb{position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}
+.rb::after{content:"";position:absolute;inset:-5px}
+.rb:active,.go a:active i{transform:scale(.93)}
+.rb.spin svg{animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rb.spin svg{animation:none;opacity:.4}}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px;flex:none;overflow:hidden;position:relative}
+.ic img{position:absolute;inset:0;width:100%;height:100%}
+.tx{flex:1;min-width:0}
+.nm{font-size:16px;font-weight:700}
+.ds{font-size:13px;line-height:1.4;color:var(--sub);margin-top:2px}
+.meta{font-size:12px;line-height:1.4;color:var(--sub);margin-top:3px}
 .meta b{color:var(--ink);font-weight:600}
-.tag{display:inline-block;background:#fff0e6;color:var(--new);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:600;margin-left:4px}
-.btns{display:flex;gap:8px;margin-top:12px}
-.btns a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:10px 0;font-size:14px;font-weight:600}
-.dl{background:var(--acc);color:#fff}
-.ios{background:#eef3f0;color:var(--acc)}
-#ver{position:fixed;left:12px;bottom:12px;display:inline-flex;align-items:center;height:26px;padding:0 10px;border:0;border-radius:999px;background:#fff;color:#6B6F76;box-shadow:inset 0 0 0 1.5px #D9DCE1;font:700 12px/1 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-#ver::after{content:"";position:absolute;inset:-11px -8px}
-#ver.old{background:#FFE58A;color:#7A4F00;box-shadow:inset 0 0 0 1.5px #F5B400}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end}
+.tag{display:inline-block;background:#fff0e6;color:var(--new);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.go{display:flex;flex:none;gap:4px}
+.go a{width:50px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--sub);font-size:11px;font-weight:600;white-space:nowrap}
+.go i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#eceae4;color:var(--ink)}
+.go .dl i{background:var(--acc);color:#fff}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);z-index:2}
+.foot>div,.foot>nav{max-width:560px;margin:auto}
+.vr{height:34px;padding:0 6px;display:flex;align-items:center}
+nav{height:calc(var(--nav) + var(--sb));padding:0 8px var(--sb);display:flex;background:#fff;border-top:1px solid var(--line)}
+nav button{flex:1;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--sub)}
+nav span{padding:3px 18px;border-radius:14px}
+nav [aria-current]{color:var(--ink);font-weight:700}
+nav [aria-current] span{background:#ffd84d}
+nav svg{width:22px;height:22px}
+#ver{position:relative;display:inline-flex;align-items:center;height:26px;padding:0 10px;border:0;background:none;color:#4A515C;font:700 12px/1 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#ver::after{content:"";position:absolute;inset:-4px -8px}
+#ver.old{color:#A86400;font-weight:900;-webkit-text-stroke:.5px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;z-index:5}
 .sheet.on{display:flex}
-.box{background:var(--card);width:100%;max-width:560px;margin:auto auto 0;border-radius:18px 18px 0 0;padding:20px 18px 28px;max-height:80vh;overflow:auto}
-.box h2{font-size:17px}.box h3{font-size:14px;margin:16px 0 6px}
-.box p,.box li{font-size:13px;color:var(--sub);line-height:1.6}
-.box ul{padding-left:18px}
-.box .act{display:flex;gap:8px;margin-top:14px}
-.box button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:14px;color:var(--ink)}
+.box{background:#F4F5F7;color:#1C2128;width:100%;max-width:560px;margin:auto auto 0;border-radius:24px 24px 0 0;padding:18px 16px calc(24px + var(--sb));max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.hd h2{font-size:22px}.hd em{font-style:normal;font-size:13px;font-weight:700;color:#5B6472;flex:1}
+.cd{background:#fff;border:1px solid #E4E7EB;border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:14px;line-height:1.6;color:#5B6472}
+.cd h3{font-size:15px;color:#1C2128;margin-bottom:6px}
+.st{display:flex;align-items:center;gap:10px}.st p{flex:1;color:#1C2128}
+.box .rb{background:#EEF0F3;border:0}
+#up{flex:none;height:40px;padding:0 16px;border-radius:12px;border:1px solid #F5B400;background:#FFE58A;color:#7A4F00;font-size:14px;font-weight:700}
+[hidden]{display:none!important}
+.cd b{color:#1C2128}.cd ul{padding-left:18px}
+summary::-webkit-details-marker{display:none}summary::after{content:"";width:7px;height:7px;margin:-3px 0 0 8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+summary{list-style:none;min-height:48px;display:flex;align-items:center;font-weight:700;color:#1C2128;cursor:pointer}
+@media (max-width:350px){.item{gap:8px}.ic{width:48px;height:48px}.go{gap:0}}
 </style>
 </head>
 <body>
-<div class="top"><h1>내 앱 모음</h1><button class="re" id="re">새로 확인</button></div>
-<p class="sub">앱을 업데이트하면 여기 버전이 저절로 바뀌어요</p>
-<div id="list"></div>
-<button id="ver">v1.5</button>
-<div class="sheet" id="sh"><div class="box">
-<h2>내 앱 모음 <span id="v2">v1.5</span></h2>
-<p id="st">지금 보는 버전이 최신이에요</p>
-<h3>업데이트 내용</h3>
-<ul><li>12/23 — 챙김이·덤푸 아이콘을 새 그림으로 바꿨어요</li><li>12/22 — 새 앱 '토리'를 넣었어요</li><li>12/22 — 모자모자 아이콘에 남아 있던 작은 자국을 지웠어요</li><li>12/21 — 페이지를 열 때마다 앱 버전을 새로 확인해요(10분 동안 예전 번호가 보이던 문제). 왼쪽 아래 버전 표시를 앱과 같은 모양으로 맞췄어요</li><li>12/21 — 앱 버전이 예전 번호로 남아 보이던 문제를 고쳤어요. 이제 각 앱 페이지에서 바로 읽어요</li><li>12/21 — 새 게임 '모자모자'를 넣었어요</li><li>12/18 — 새 게임 '타코톡톡'을 넣었어요</li><li>12/10 — 엘리몽 아이콘을 새 그림으로 바꿨어요</li><li>12/10 — 새 게임 '엘리몽'을 넣었어요</li><li>12/02 — 새 앱 '쏙'(캡처 정리)을 넣었어요</li><li>11/27 — 앱마다 진짜 아이콘이 보여요</li><li>11/27 — 버튼 이름을 '웹페이지'로 바꿨어요</li><li>11/27 — 앱을 한곳에서 보고 받을 수 있어요</li></ul>
-<h3>개인정보</h3>
-<p>이 페이지는 아무 정보도 모으지 않아요. 앱 버전을 확인할 때만 GitHub에 접속해요.</p>
-<div class="act"><button id="chk">새 버전 확인</button><button id="cl">닫기</button></div>
+<header class="top"><h1 id="tt">앱</h1><button class="rb" id="re" aria-label="버전 새로 확인"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button></header>
+<main id="list"></main>
+<div class="foot"><div class="vr"><button id="ver"></button></div>
+<nav aria-label="종류"><button data-t="app"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>앱</button><button data-t="kids"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.700 2.200 2.300 3.500 2.300s2.500-.6 3.500-2.300M9 9.500h.01M15 9.500h.01"/></svg></span>키즈</button><button data-t="game"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.500"/><path d="M7 10.500v4M5 12.500h4M15.500 13.500h.01M18 11.500h.01"/></svg></span>게임</button></nav></div>
+<div class="sheet" id="sh"><div class="box" role="dialog" aria-modal="true" aria-labelledby="ht">
+<div class="hd"><h2 id="ht">내 앱 모음</h2><em id="v2"></em><button class="rb" id="cl" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="cd st"><p id="st" role="status">지금 보는 버전이 최신이에요</p><button id="up" hidden>업데이트</button><button class="rb" id="chk" aria-label="새 버전 확인"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button></div>
+<div class="cd"><h3>업데이트 내용</h3>
+<p><b>v2.0.7</b> 2026.12.28</p><ul><li>앱·키즈·게임으로 나눠서 볼 수 있어요</li><li>한 화면에 더 많이 보이게 목록을 줄였어요</li></ul>
+<details><summary>지난 업데이트 보기</summary><ul><li>12/23 — 챙김이·덤푸 아이콘을 새 그림으로 바꿨어요</li><li>12/22 — 새 앱 '토리'를 넣었어요</li><li>12/22 — 모자모자 아이콘에 남아 있던 작은 자국을 지웠어요</li><li>12/21 — 페이지를 열 때마다 앱 버전을 새로 확인해요(10분 동안 예전 번호가 보이던 문제). 왼쪽 아래 버전 표시를 앱과 같은 모양으로 맞췄어요</li><li>12/21 — 앱 버전이 예전 번호로 남아 보이던 문제를 고쳤어요. 이제 각 앱 페이지에서 바로 읽어요</li><li>12/21 — 새 게임 '모자모자'를 넣었어요</li><li>12/18 — 새 게임 '타코톡톡'을 넣었어요</li><li>12/10 — 엘리몽 아이콘을 새 그림으로 바꿨어요</li><li>12/10 — 새 게임 '엘리몽'을 넣었어요</li><li>12/02 — 새 앱 '쏙'(캡처 정리)을 넣었어요</li><li>11/27 — 앱마다 진짜 아이콘이 보여요</li><li>11/27 — 버튼 이름을 '웹페이지'로 바꿨어요</li><li>11/27 — 앱을 한곳에서 보고 받을 수 있어요</li></ul></details></div>
+<div class="cd"><h3>개인정보</h3><p>이 페이지는 아무 정보도 모으지 않아요. 앱 버전을 확인할 때만 GitHub에 접속해요.</p></div>
 </div></div>
 <script>
 "use strict";
-const VER="2.0.6",OWNER="mini-2026",BASE="https://"+OWNER+".github.io/";
+const VER="2.0.7",OWNER="mini-2026",BASE="https://"+OWNER+".github.io/";
+/* [저장소, 이름, 설명, 웹 경로 또는 "", 색, 종류(app·kids·game)] — 새 앱은 종류까지 적기 */
 const APPS=[
-["gyoche-check","챙김이","교체할 때를 챙겨 주는 앱","app/","#2f6f4f"],
-["dumpu","덤푸","먼슬리·위클리 플래너","app/","#5b5bd6"],
-["ganeum","가늠","환율·자주 쓰는 계산기","app/","#c2410c"],
-["ieum","이음","듣고 말하고 보는 번역기","","#0e7490"],
-["aero","Aero","항공권 정보·출발 시간 안내","app/","#1d4ed8"],
-["doodle","Doodle","그린 그림이 움직이는 앱","app/","#db2777"],
-["nbbang-qr","N빵","N빵 정산·송금 QR","app/","#7c3aed"],
-["ssok","쏙","캡처를 폴더별로 모아 두는 앱","app/","#B54E26"],
-["tori","토리","달력에서 쓰고 스티커로 꾸미는 일기장","app/","#F9DDD7"],
-["elimong","엘리몽","주사위로 정령을 소환하는 가로 화면 게임","app/","#F6A623"],
-["mini27","미니27","12간지 친구들과 터치 하나로 노는 미니게임","app/","#F5C842"],
-["takotok","타코톡톡","타코야끼 노점을 키우는 가로 화면 타이쿤 게임","app/","#FCECD2"],
-["mojamoja","모자모자","자음·모음을 맞춰 스티커를 모으는 아이 한글 게임","app/","#FFF7EA"]];
+["gyoche-check","챙김이","교체할 때를 챙겨 주는 앱","app/","#2f6f4f","app"],
+["dumpu","덤푸","먼슬리·위클리 플래너","app/","#5b5bd6","app"],
+["ganeum","가늠","환율·자주 쓰는 계산기","app/","#c2410c","app"],
+["ieum","이음","듣고 말하고 보는 번역기","","#0e7490","app"],
+["aero","Aero","항공권 정보·출발 시간 안내","app/","#1d4ed8","app"],
+["nbbang-qr","N빵","N빵 정산·송금 QR","app/","#7c3aed","app"],
+["ssok","쏙","캡처를 폴더별로 모아 두는 앱","app/","#B54E26","app"],
+["tori","토리","달력에서 쓰고 스티커로 꾸미는 일기장","app/","#F9DDD7","app"],
+["doodle","Doodle","그린 그림이 움직이는 앱","app/","#db2777","kids"],
+["mojamoja","모자모자","자음·모음을 맞춰 스티커를 모으는 아이 한글 게임","app/","#FFF7EA","kids"],
+["elimong","엘리몽","주사위로 정령을 소환하는 가로 화면 게임","app/","#F6A623","game"],
+["mini27","미니27","12간지 친구들과 터치 하나로 노는 미니게임","app/","#F5C842","game"],
+["takotok","타코톡톡","타코야끼 노점을 키우는 가로 화면 타이쿤 게임","app/","#FCECD2","game"]];
 const $=id=>document.getElementById(id),KEY="hub-rel";
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const TABS={app:"앱",kids:"키즈",game:"게임"};
+function svg(d){const n="http://www.w3.org/2000/svg",s=document.createElementNS(n,"svg"),p=document.createElementNS(n,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d",d);s.append(p);return s}
+function link(c,n,t,d,h){const a=el("a",c),i=el("i");i.append(svg(d));a.append(i,t);a.href=h;a.setAttribute("aria-label",n+" "+t);return a}
 function card(a){
- const [r,n,d,ios,col]=a,c=el("div","card"),row=el("div","row"),ic=el("div","ic",n[0]),t=el("div");
- ic.style.background=col;const im=new Image();im.alt="";im.src="icons/"+r+".png?v="+VER;im.onerror=()=>im.remove();ic.append(im);t.append(el("div","nm",n),el("div","ds",d));
- const m=el("div","meta","버전 확인 중…");m.id="m-"+r;t.append(m);row.append(ic,t);
- const b=el("div","btns"),dl=el("a","dl","다운로드");dl.href=BASE+r+"/";b.append(dl);
- if(ios){const i=el("a","ios","웹페이지");i.href=BASE+r+"/"+ios;b.append(i)}
- c.append(row,b);return c}
-function show(r,v){const m=$("m-"+r);if(!m)return;m.textContent="";
- if(!v){m.textContent="버전을 확인하지 못했어요. '새로 확인'을 눌러 주세요";return}
+ const [r,n,d,web,col]=a,c=el("div","item"),ic=el("div","ic",n[0]),t=el("div","tx"),g=el("div","go");
+ ic.style.background=col;const im=new Image();im.alt="";im.src="icons/"+r+".png?v="+VER;im.onerror=()=>im.remove();ic.append(im);
+ const m=el("div","meta","버전 확인 중…");m.id="m-"+r;const nm=el("div","nm",n);nm.id="n-"+r;t.append(nm,el("div","ds",d),m);
+ if(web)g.append(link("web",n,"웹페이지","M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18",BASE+r+"/"+web));
+ g.append(link("dl",n,"다운로드","M12 4v11M7 11l5 5 5-5M5 20h14",BASE+r+"/"));
+ c.append(ic,t,g);return c}
+function show(r,v){const m=$("m-"+r),nm=$("n-"+r);if(!m)return;m.textContent="";nm.querySelector(".tag")?.remove();
+ if(!v){m.textContent="버전을 확인하지 못했어요";return}
  const b=el("b",null,v.name.replace(/^.*?(v[\d.]+)\s*$/,"$1")||v.name);m.append(b," · "+v.date.slice(5).replace("-","/")+" 업데이트");
  if(v.stale){m.append(" · 확인 못 함");return}
- if(v.date&&Date.now()-Date.parse(v.date)<3*864e5)m.append(el("span","tag","새 버전"))}
-function load(force){
+ if(v.date&&Date.now()-Date.parse(v.date)<3*864e5)nm.append(el("span","tag","새 버전"))}
+function load(){
  let c={};try{c=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
- let ok=0,n=0;
+ let ok=0,n=0,left=APPS.length;$("re").classList.add("spin");
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
  /* 1순위: 같은 사이트의 앱 다운로드 페이지(GitHub API 횟수 제한 없음), 2순위: GitHub API. 둘 다 실패하면 저장해 둔 값에 '확인 못 함'을 붙임 (12/21 옛 버전이 그대로 보이던 문제) */
  const page=r=>fetch(BASE+r+"/?t="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.text():"").then(t=>{
@@ -101,17 +129,35 @@ function load(force){
   if(c[r])show(r,c[r]); /* 저장해 둔 값은 먼저 보여 주고 항상 새로 확인 (10분 동안 옛 버전이 그대로 보이던 문제, 12/21) */
   n++;page(r).catch(()=>null).then(v=>v||api(r).catch(()=>null)).then(v=>{
    if(v){c[r]=v;ok++;show(r,v)}else show(r,c[r]?Object.assign({},c[r],{stale:1}):null);
-   if(ok===n){c.t=Date.now()}save()})})}
-APPS.forEach(a=>$("list").append(card(a)));load(false);
-$("re").onclick=()=>load(true);
-$("ver").textContent=$("v2").textContent="v"+VER;
-$("ver").onclick=()=>$("sh").classList.add("on");
-$("cl").onclick=()=>$("sh").classList.remove("on");
-$("sh").onclick=e=>{if(e.target===$("sh"))$("sh").classList.remove("on")};
-$("chk").onclick=()=>{$("st").textContent="확인 중…";
- fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.text():"").then(t=>{
-  t=t.trim();if(t&&t!==VER){$("st").textContent="새 버전(v"+t+")이 있어요. 잠시 뒤 새로고침돼요";$("ver").classList.add("old");setTimeout(()=>location.reload(),1500)}
-  else $("st").textContent="지금 보는 버전이 최신이에요"}).catch(()=>{$("st").textContent="인터넷 연결을 확인해 주세요"})};
+   if(ok===n){c.t=Date.now()}save();if(!--left)$("re").classList.remove("spin")})})}
+const box={};
+Object.keys(TABS).forEach(k=>{box[k]=el("section");$("list").append(box[k])});
+APPS.forEach(a=>box[a[5]].append(card(a)));
+/* 주소 끝에 #kids·#game을 붙이면 그 칸이 바로 열림 */
+function tab(){const h=location.hash.slice(1),k=Object.hasOwn(TABS,h)?h:"app";
+ Object.keys(TABS).forEach(x=>{box[x].hidden=x!==k});$("tt").textContent=TABS[k];
+ document.querySelectorAll("nav button").forEach(b=>b.dataset.t===k?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"))}
+document.querySelectorAll("nav button").forEach(b=>{b.onclick=()=>{history.replaceState(null,"","#"+b.dataset.t);tab();scrollTo(0,0)}});
+addEventListener("hashchange",tab);tab();load();
+$("re").onclick=()=>{if(!$("re").classList.contains("spin"))load()};
+$("ver").textContent="v"+VER.split(".").slice(0,2).join(".");$("ver").setAttribute("aria-label","버전 "+VER+", 정보 보기");
+$("v2").textContent="v"+VER;
+/* 정보 창: 폰의 뒤로 가기로도 닫힘 */
+const shut=()=>{if($("sh").classList.contains("on"))history.back()};
+$("ver").onclick=()=>{history.pushState({sheet:1},"");$("sh").classList.add("on");document.body.style.overflow="hidden";$("cl").focus()};
+addEventListener("popstate",()=>{if(!$("sh").classList.contains("on"))return;$("sh").classList.remove("on");document.body.style.overflow="";$("ver").focus()});
+$("cl").onclick=shut;$("sh").onclick=e=>{if(e.target===$("sh"))shut()};
+addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+let next="";
+function check(){$("chk").classList.add("spin");if(!next)$("st").textContent="확인 중…";
+ return fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.text():"").then(t=>{
+  t=t.trim();if(!/^\d+(\.\d+){1,2}$/.test(t))throw 0;
+  const p=v=>v.split(".").reduce((s,x)=>s*1000+ +x,0);next=p(t)>p(VER)?t:"";
+  $("st").textContent=next?"새 버전(v"+next+")이 나왔어요":"지금 보는 버전이 최신이에요";
+  $("ver").classList.toggle("old",!!next);$("up").hidden=!next})
+ .catch(()=>{if(!next)$("st").textContent="확인하지 못했어요. 잠시 뒤 다시 눌러 주세요"}).then(()=>$("chk").classList.remove("spin"))}
+$("chk").onclick=check;check();
+$("up").onclick=()=>location.replace("./?v="+next+location.hash);
 </script>
 </body>
 </html>
